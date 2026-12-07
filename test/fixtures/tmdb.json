@@ -1,0 +1,107 @@
+{
+  "/trending/all/week?page=1": {
+    "page": 1,
+    "results": [
+      { "id": 101, "media_type": "movie", "title": "Harbor Lights" },
+      { "id": 9001, "media_type": "person", "name": "Some Actor" },
+      { "id": 202, "media_type": "tv", "name": "The Quiet Valley" }
+    ]
+  },
+  "/trending/all/week?page=2": {
+    "page": 2,
+    "results": [
+      { "id": 202, "media_type": "tv", "name": "The Quiet Valley" },
+      { "id": 303, "media_type": "movie", "title": "Paper Kites" },
+      { "id": 101, "media_type": "tv", "name": "Same id, different type" }
+    ]
+  },
+  "/movie/101?append_to_response=watch/providers,release_dates": {
+    "id": 101,
+    "title": "Harbor Lights",
+    "release_date": "2025-03-14",
+    "overview": "A lighthouse keeper finds a message.",
+    "poster_path": "/harbor.jpg",
+    "vote_average": 7.46,
+    "genres": [{ "id": 18, "name": "Drama" }],
+    "release_dates": {
+      "results": [
+        { "iso_3166_1": "GB", "release_dates": [{ "certification": "15", "type": 3 }] },
+        {
+          "iso_3166_1": "US",
+          "release_dates": [
+            { "certification": "", "type": 1 },
+            { "certification": "PG-13", "type": 4 },
+            { "certification": "R", "type": 3 }
+          ]
+        }
+      ]
+    },
+    "watch/providers": {
+      "results": {
+        "US": {
+          "link": "https://www.themoviedb.org/movie/101/watch?locale=US",
+          "flatrate": [
+            { "provider_name": "Paramount Plus Premium", "logo_path": "/pp.png", "display_priority": 5 },
+            { "provider_name": "Netflix", "logo_path": "/nf.png", "display_priority": 1 },
+            { "provider_name": "Paramount+ Amazon Channel", "logo_path": "/ppa.png", "display_priority": 9 }
+          ],
+          "ads": [
+            { "provider_name": "Netflix Standard with Ads", "logo_path": "/nfa.png", "display_priority": 2 }
+          ],
+          "rent": [
+            { "provider_name": "Apple TV Store", "logo_path": "/atv.png", "display_priority": 3 }
+          ],
+          "buy": [
+            { "provider_name": "Apple TV Store", "logo_path": "/atv.png", "display_priority": 3 },
+            { "provider_name": "Amazon Video", "logo_path": "/av.png", "display_priority": 1 }
+          ]
+        }
+      }
+    }
+  },
+  "/tv/202?append_to_response=watch/providers,content_ratings": {
+    "id": 202,
+    "name": "The Quiet Valley",
+    "first_air_date": "2024-09-01",
+    "overview": "A small town keeps a secret.",
+    "poster_path": null,
+    "vote_average": 0,
+    "genres": [{ "id": 9648, "name": "Mystery" }],
+    "content_ratings": {
+      "results": [
+        { "iso_3166_1": "DE", "rating": "16" },
+        { "iso_3166_1": "US", "rating": "TV-14" }
+      ]
+    },
+    "watch/providers": {
+      "results": {
+        "US": {
+          "link": "https://www.themoviedb.org/tv/202/watch?locale=US",
+          "free": [{ "provider_name": "Plex Channel", "logo_path": "/plex.png", "display_priority": 4 }]
+        }
+      }
+    }
+  },
+  "/movie/303?append_to_response=watch/providers,release_dates": {
+    "id": 303,
+    "title": "Paper Kites",
+    "release_date": "",
+    "overview": "",
+    "poster_path": "/kites.jpg",
+    "vote_average": 6.2,
+    "genres": [{ "id": 16, "name": "Animation" }, { "id": 10751, "name": "Family" }],
+    "release_dates": { "results": [] },
+    "watch/providers": { "results": {} }
+  },
+  "/tv/101?append_to_response=watch/providers,content_ratings": {
+    "id": 101,
+    "name": "Same id, different type",
+    "first_air_date": "2020-01-01",
+    "overview": "A show that shares an id with a movie.",
+    "poster_path": "/same.jpg",
+    "vote_average": 8,
+    "genres": [{ "id": 18, "name": "Drama" }],
+    "content_ratings": { "results": [{ "iso_3166_1": "US", "rating": "TV-MA" }] },
+    "watch/providers": { "results": { "US": { "flatrate": [] } } }
+  }
+}

@@ -5,6 +5,8 @@
   "scripts": {
     "fetch": "node scripts/fetch.mjs",
     "serve": "python3 -m http.server 8000 --directory site",
-    "dev": "npm run fetch && npm run serve"
+    "dev": "npm run fetch && npm run serve",
+    "test": "node --test test/",
+    "check": "scripts/check.sh"
   }
 }
