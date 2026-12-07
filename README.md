@@ -17,6 +17,12 @@ A GitHub Action rebuilds the data once a day and publishes the site to GitHub Pa
 
 Node 22 or later. No dependencies to install.
 
+## Checks
+
+`scripts/check.sh` runs the tests (against fixtures, no network), a sanity check on the page, and a shape check on `site/data.json` if you have one. A pre-push hook runs it; turn the hook on once with `git config core.hooksPath .githooks`.
+
+The deploy workflow runs the same checks, then validates the freshly fetched data. If anything fails, nothing is published and the site keeps the last good data.
+
 ## Deploy
 
 1. Push this repo to GitHub.
