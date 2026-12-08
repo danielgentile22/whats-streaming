@@ -15,6 +15,30 @@ case "${1:-}" in
   *) echo "usage: scripts/check.sh [--fast]" >&2; exit 2 ;;
 esac
 
+# Run on the Node version pinned in .node-version, the one CI uses, never on
+# whatever `node` comes first on PATH. A check that passes on a newer Node can
+# still fail in CI. If the node on PATH doesn't match, re-run this script
+# once under mise with the pinned version. If that still doesn't give the
+# pinned version, fail instead of running the checks on another one.
+pinned="$(tr -d '[:space:]' < .node-version)"
+pinned="${pinned#v}"
+node_matches_pin() {
+  local v
+  v="$(node --version 2>/dev/null)" || return 1
+  v="${v#v}"
+  [[ "$v" == "$pinned" || "$v" == "$pinned".* ]]
+}
+if ! node_matches_pin; then
+  if [[ -z "${CHECK_SH_PINNED_NODE:-}" ]] && command -v mise >/dev/null 2>&1; then
+    CHECK_SH_PINNED_NODE=1 exec mise exec "node@$pinned" -- "$PWD/scripts/check.sh" "$@"
+  fi
+  found="$(node --version 2>/dev/null || echo none)"
+  echo "FAIL: .node-version pins Node $pinned, but the node found is $found ($(command -v node || echo 'not on PATH'))." >&2
+  echo "      Install the pinned version with: mise install node@$pinned" >&2
+  exit 1
+fi
+echo "==> node $(node --version) ($(command -v node)), pinned $pinned in .node-version"
+
 failed=()
 step() {
   local name="$1"; shift
