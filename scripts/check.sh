@@ -22,7 +22,7 @@ step() {
   if ! "$@"; then failed+=("$name"); fi
 }
 
-step "unit tests (fetch and transform, validator)" node --test test/
+step "unit tests (fetch and transform, validator)" node --test 'test/**/*.test.mjs'
 step "page sanity (site/index.html)" node scripts/check-html.mjs
 # data.json is not committed. Validate it when a local fetch has made one.
 if [[ -f site/data.json ]]; then
