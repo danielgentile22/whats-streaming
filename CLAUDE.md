@@ -15,8 +15,8 @@ A static site of this week's trending movies and shows (from TMDB) and the US st
 
 - Node 22 (`.node-version`). `TMDB_TOKEN` goes in `.env` (see `.env.example`).
 - `npm run dev`: fetch, then serve on http://localhost:8000.
-- `scripts/check.sh` runs on the Node pinned in `.node-version`, the version CI uses. If the `node` on PATH is a different version, it re-runs itself with `mise exec node@<pin>`. If the pinned version still isn't available, it fails and tells you to `mise install node@<pin>`; it never falls back to another version.
 - `scripts/check.sh`: the one entry point for checks. Unit tests, page sanity, and the data.json shape if a local one exists. No network. Ends with one PASS or FAIL line and exits non-zero on failure. `--fast` is the same set here.
+- It runs on the Node pinned in `.node-version`, the version CI uses: if the `node` on PATH differs, it re-runs itself with `mise exec node@<pin>`, and if the pin isn't installed it fails and says to `mise install node@<pin>`. It never falls back to another version.
 
 ## Hook
 
@@ -26,7 +26,7 @@ A static site of this week's trending movies and shows (from TMDB) and the US st
 git config core.hooksPath .githooks
 ```
 
-Agents must not bypass the hook with `--no-verify`. If it fails, fix the cause.
+Never bypass the hook with `--no-verify`. If it fails, fix the cause.
 
 ## Deploy gate
 
